@@ -25,10 +25,9 @@
     user-select:none;
   }
 
-  /* ====== РАЗМЫТЫЙ ФОН ====== */
   .bg-blur {
     position:fixed; inset:-40px;
-    background:url('photo.jpg') center/cover no-repeat;
+    background:url('image.jpg') center/cover no-repeat;
     filter:blur(30px) brightness(.38) saturate(1.2);
     transform:scale(1.18);
     z-index:0;
@@ -47,7 +46,6 @@
       linear-gradient(180deg, rgba(15,9,6,.42) 0%, rgba(15,9,6,.70) 50%, rgba(8,5,3,.95) 100%);
   }
 
-  /* ====== СВЕТОВЫЕ ЛУЧИ СВЕРХУ ====== */
   .rays {
     position:fixed; top:0; left:50%;
     width:160vw; height:80vh;
@@ -76,14 +74,12 @@
     100% { opacity:.95; transform:translateX(-50%) scaleY(1.08); }
   }
 
-  /* ====== ЧАСТИЦЫ ====== */
   #fx {
     position:fixed; inset:0;
     pointer-events:none;
     z-index:2;
   }
 
-  /* ====== ЭКРАНЫ ====== */
   .screen {
     position:relative;
     z-index:5;
@@ -104,10 +100,7 @@
     inset:0;
   }
 
-  /* ====== ЭКРАН 1: ПОДАРОК ====== */
-  #intro {
-    cursor:pointer;          /* вся область — кликабельная */
-  }
+  #intro { cursor:pointer; }
   #intro .top-tag {
     font-size:10.5px;
     letter-spacing:.52em;
@@ -124,9 +117,8 @@
     display:flex; align-items:center; justify-content:center;
     opacity:0;
     animation:fadeUp 1.3s ease .5s forwards;
-    pointer-events:none;      /* сам контейнер клики не ловит */
+    pointer-events:none;
   }
-  /* Расходящиеся кольца — ИСПРАВЛЕНО: не перехватывают тап */
   .gift-wrap::before,
   .gift-wrap::after {
     content:'';
@@ -134,7 +126,7 @@
     border-radius:50%;
     border:1px solid rgba(255,210,150,.55);
     animation:ringOut 3.2s ease-out infinite;
-    pointer-events:none;      /* ← КЛЮЧЕВАЯ ПРАВКА */
+    pointer-events:none;
   }
   .gift-wrap::after { animation-delay:1.6s; }
   @keyframes ringOut {
@@ -143,13 +135,13 @@
   }
   .gift-orb {
     position:relative;
-    z-index:2;                /* ← ПОДНЯТА НАД КОЛЬЦАМИ */
+    z-index:2;
     width:132px; height:132px;
     border-radius:50%;
     display:flex; align-items:center; justify-content:center;
     font-size:58px;
     cursor:pointer;
-    pointer-events:auto;      /* ← ЛОВИТ КЛИКИ */
+    pointer-events:auto;
     background:
       radial-gradient(circle at 35% 30%, rgba(255,248,225,.42), rgba(255,190,115,.14) 55%, rgba(255,255,255,.04));
     border:1px solid rgba(255,225,180,.7);
@@ -160,7 +152,7 @@
     -webkit-backdrop-filter:blur(12px);
     animation:orbPulse 2.7s ease-in-out infinite;
     transition:transform .25s ease;
-    touch-action:manipulation; /* убирает задержку тапа на мобильных */
+    touch-action:manipulation;
   }
   .gift-orb:active { transform:scale(.93); }
   @keyframes orbPulse {
@@ -183,7 +175,6 @@
     animation:fadeUp 1.3s ease 1.3s forwards;
   }
 
-  /* ====== ЭКРАН 2: ОСНОВНОЙ ====== */
   #main {
     gap:0;
     justify-content:flex-start;
@@ -202,7 +193,6 @@
     animation:fadeUp 1s ease .15s forwards;
   }
 
-  /* ==== ФОТО-КАРТОЧКА С ОРНАМЕНТАМИ ==== */
   .photo-frame {
     position:relative;
     width:min(100%, 385px);
@@ -231,7 +221,6 @@
     to   { opacity:1; transform:translateY(0) scale(1); }
   }
 
-  /* Уголки-орнаменты */
   .corner {
     position:absolute;
     width:26px; height:26px;
@@ -276,7 +265,6 @@
     z-index:2;
   }
 
-  /* ==== ИМЯ С ЭФФЕКТОМ ЗОЛОТОЙ ФОЛЬГИ ==== */
   .name-wrap {
     position:relative;
     margin-top:22px;
@@ -311,7 +299,6 @@
     50%     { background-position:100% 50%; }
   }
 
-  /* Звёздочка-искра рядом с именем */
   .name-wrap::before,
   .name-wrap::after {
     content:'✦';
@@ -329,7 +316,6 @@
     50%     { opacity:1; transform:scale(1.15) rotate(30deg); }
   }
 
-  /* Тонкий разделитель-ромб */
   .divider {
     display:flex;
     align-items:center;
@@ -350,7 +336,6 @@
     letter-spacing:.15em;
   }
 
-  /* Сообщение */
   .message {
     font-family:'Cormorant Garamond', serif;
     font-size:20px;
@@ -374,7 +359,6 @@
     to { opacity:1; transform:translateY(0); }
   }
 
-  /* Подпись от руки */
   .signature {
     margin-top:16px;
     font-family:'Caveat', cursive;
@@ -385,7 +369,6 @@
     text-shadow:0 2px 14px rgba(0,0,0,.55);
   }
 
-  /* Кнопки */
   .actions {
     margin-top:22px;
     display:flex;
@@ -459,7 +442,6 @@
     box-shadow:0 0 28px rgba(255,170,90,.65);
   }
 
-  /* ====== ЛАЙТБОКС ====== */
   .lightbox {
     position:fixed; inset:0; z-index:50;
     background:rgba(8,5,3,.94);
@@ -495,7 +477,6 @@
     z-index:2;
   }
 
-  /* ====== ТОСТ ====== */
   .toast {
     position:fixed;
     left:50%; bottom:64px;
@@ -521,7 +502,6 @@
   }
   .toast.show { opacity:1; transform:translate(-50%, 0); }
 
-  /* ====== ФУТЕР ====== */
   .footer {
     position:fixed;
     bottom:16px; left:0; right:0;
@@ -534,7 +514,6 @@
     pointer-events:none;
   }
 
-  /* ====== ЛЕТЯЩИЕ ЧАСТИЦЫ ====== */
   .fly-item {
     position:fixed;
     z-index:25;
@@ -566,15 +545,12 @@
 </head>
 <body>
 
-<!-- Фон -->
 <div class="bg-blur"></div>
 <div class="bg-overlay"></div>
 <div class="rays"></div>
 
-<!-- Частицы -->
 <canvas id="fx"></canvas>
 
-<!-- ЭКРАН 1 -->
 <section class="screen" id="intro">
   <div class="top-tag">Для Ксении · Новый год</div>
   <div class="gift-wrap">
@@ -583,7 +559,6 @@
   <div class="hint">нажми, чтобы открыть</div>
 </section>
 
-<!-- ЭКРАН 2 -->
 <section class="screen hidden" id="main">
   <div class="kicker">С Новым Годом</div>
 
@@ -593,7 +568,7 @@
     <span class="corner bl"></span>
     <span class="corner br"></span>
     <div class="photo-inner">
-      <img src="photo.jpg" alt="Ксения и пёс" />
+      <img src="image.jpg" alt="Ксения и пёс" />
       <div class="photo-caption">самый тёплый кадр этого года</div>
     </div>
   </div>
@@ -623,19 +598,14 @@
 
 <div class="footer">made with love · new year</div>
 
-<!-- ЛАЙТБОКС -->
 <div class="lightbox" id="lightbox">
   <div class="lightbox-close" id="lightboxClose">✕</div>
-  <img src="photo.jpg" alt="Ксения и пёс" />
+  <img src="image.jpg" alt="Ксения и пёс" />
 </div>
 
-<!-- ТОСТ -->
 <div class="toast" id="toast"></div>
 
 <script>
-/* =========================================================
-   ЧАСТИЦЫ: снег + золотые искры
-========================================================= */
 const canvas = document.getElementById('fx');
 const ctx = canvas.getContext('2d');
 let snowflakes = [];
@@ -722,10 +692,6 @@ window.addEventListener('resize', initParticles);
 initParticles();
 drawParticles();
 
-/* =========================================================
-   ПЕРЕХОД: ПОДАРОК → ПОЗДРАВЛЕНИЕ
-   (исправлено: клик ловится и по шарику, и по всему экрану)
-========================================================= */
 const intro   = document.getElementById('intro');
 const main    = document.getElementById('main');
 const openBtn = document.getElementById('openBtn');
@@ -738,24 +704,17 @@ function openGift(e) {
   if (e) e.stopPropagation();
 
   playChime(660, 0.25);
-
   intro.classList.add('hidden');
   setTimeout(() => main.classList.remove('hidden'), 420);
   setTimeout(() => { intro.style.display = 'none'; }, 1400);
 }
 
-/* Слушаем и кнопку, и весь стартовый экран — сработает в любом месте */
 openBtn.addEventListener('click', openGift);
 intro.addEventListener('click', openGift);
-
-/* На всякий случай — тап по canvas тоже открывает (если вдруг перекрывает) */
 canvas.addEventListener('click', () => {
   if (!giftOpened) openGift();
 });
 
-/* =========================================================
-   ЛАЙТБОКС
-========================================================= */
 const photoFrame    = document.getElementById('photoFrame');
 const lightbox      = document.getElementById('lightbox');
 const lightboxClose = document.getElementById('lightboxClose');
@@ -769,9 +728,6 @@ lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) lightbox.classList.remove('open');
 });
 
-/* =========================================================
-   КНОПКА ПРИЗНАНИЯ
-========================================================= */
 const phrases = [
   'Ты — самое тёплое чудо в моей жизни ✨',
   'Спасибо за твою улыбку и этот уют 🤍',
@@ -807,9 +763,6 @@ document.getElementById('heartBtn').addEventListener('click', (e) => {
   playChime(784, 0.22);
 });
 
-/* =========================================================
-   МУЗЫКА (Web Audio API — шкатулка)
-========================================================= */
 let audioCtx = null;
 let musicPlaying = false;
 let musicTimer = null;
